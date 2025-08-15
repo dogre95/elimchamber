@@ -1,0 +1,31 @@
+<manialink id="EliminationChamber.countdown" version="3">
+    <frame id="ec_countdown" pos="0 60" z-index="120" halign="center" valign="center">
+        <!-- Backdrop -->
+        <quad size="80 20" pos="0 0" bgcolor="0008" halign="center" valign="center"/>
+        <quad size="78 18" pos="0 0" bgcolor="1a1f2e" halign="center" valign="center"/>
+        
+        <!-- Title -->
+        <label size="74 6" pos="0 5" textsize="2.4" textcolor="4a90e2" halign="center" valign="center" text="$o$sFinish Window"/>
+        
+        <!-- Countdown number (updated by script) -->
+        <label id="ec_countdown_label" size="74 10" pos="0 -3" textsize="4.5" textcolor="ffffff" halign="center" valign="center" text=""/>
+        
+        <!-- Hint -->
+        <label size="74 4" pos="0 -8" textsize="1.6" textcolor="b8bcc8" halign="center" valign="center" text="Finish before the timer runs out!"/>
+    </frame>
+    <script>
+        <!--
+        main() {
+            declare Integer EC_FinishWindow_Remaining for This;
+            declare CMlLabel lbl <=> (Page.GetFirstChild("ec_countdown_label") as CMlLabel);
+            while (True) {
+                yield;
+                if (lbl == Null) {
+                    continue;
+                }
+                lbl.Value = TextLib::ToText(EC_FinishWindow_Remaining ^ "s");
+            }
+        }
+        -->
+    </script>
+</manialink>

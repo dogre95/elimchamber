@@ -1,0 +1,10 @@
+{
+  "General": {
+    "enabled": true,
+    "auto_enable": false,
+    "lives": 3,
+    "goal": "bronze",
+    "variant": "default",
+    "finish_window_seconds": 30
+  }
+}

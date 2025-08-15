@@ -1,0 +1,206 @@
+<manialink id="EliminationChamber.admin" version="3">
+    <frame id="ec_admin" pos="0 40" z-index="100" halign="center" valign="center">
+        <!-- Backdrop -->
+        <quad size="150 110" pos="0 0" bgcolor="0008" halign="center" valign="center"/>
+
+        <!-- Container -->
+        <quad size="144 104" pos="0 0" bgcolor="1a1f2e" halign="center" valign="center"/>
+        <quad size="142 102" pos="0 1" bgcolor="242938" halign="center" valign="center"/>
+
+        <!-- Header -->
+        <quad size="142 16" pos="0 36" bgcolor="2d3548" halign="center" valign="center"/>
+        <quad size="142 2" pos="0 28" bgcolor="4a90e2" halign="center" valign="center"/>
+        <label size="120 12" pos="0 34" textsize="3.2" textcolor="ffffff" halign="center" valign="center" text="$o$s$fffElimination Chamber$z $888— Admin Panel" z-index="10"/>
+
+        <!-- Close button -->
+        <quad size="12 12" pos="65 32" bgcolor="e74c3c" halign="center" valign="center" action="elim.admin.close"/>
+        <quad size="10 10" pos="65 32" bgcolor="c0392b" halign="center" valign="center" action="elim.admin.close"/>
+        <label size="12 12" pos="65 32" textsize="2.5" textcolor="ffffff" halign="center" valign="center" text="✕" action="elim.admin.close"/>
+
+        <!-- Current status badges under header -->
+        {var $variantLabelMap = ['default' => 'Standard Mode', 'variant2' => 'Variant 2', 'variant3' => 'Variant 3']}
+        <frame pos="0 22" halign="center" valign="center">
+            <!-- Goal badge -->
+            <quad size="46 8" pos="-34 0" bgcolor="2a2f42" halign="center" valign="center"/>
+            <quad size="44 6" pos="-34 0" bgcolor="323749" halign="center" valign="center"/>
+            <label size="44 6" pos="-34 0" textsize="1.6" textcolor="b8bcc8" halign="center" valign="center" text="Goal: {$goal|upper}"/>
+            <!-- Variant badge -->
+            <quad size="62 8" pos="18 0" bgcolor="2a2f42" halign="center" valign="center"/>
+            <quad size="60 6" pos="18 0" bgcolor="323749" halign="center" valign="center"/>
+            <label size="60 6" pos="18 0" textsize="1.6" textcolor="b8bcc8" halign="center" valign="center" text="Variant: {$variantLabelMap[$variant]}"/>
+        </frame>
+
+        <!-- Content -->
+        <frame pos="0 8" halign="center" valign="center">
+            <!-- Goal card -->
+            <quad size="130 32" pos="0 8" bgcolor="2a2f42" halign="center" valign="center"/>
+            <quad size="128 30" pos="0 8" bgcolor="323749" halign="center" valign="center"/>
+            <label size="120 6" pos="-60 18" textsize="2.2" textcolor="4a90e2" halign="left" valign="center" text="$o$sGoal Selection"/>
+            <label size="120 4" pos="-60 12" textsize="1.4" textcolor="aaaaaa" halign="left" valign="center" text="Choose the target medal time for elimination"/>
+
+            <frame pos="-45 2" halign="left" valign="center">
+                {var $goals = ['author','gold','silver','bronze','finish']}
+                {var $goalColors = ['9b59b6','f1c40f','bdc3c7','cd7f32','2ecc71']}
+                {var $x = 0}
+                {var $i = 0}
+                {foreach $goals as $g}
+                    {var $is = ($g == $goal)}
+                    {var $color = $goalColors[$i]}
+
+                    <!-- Button base -->
+                    <quad size="22 12" pos="{$x} 0" bgcolor="{if $is}4a90e2{else}404654{/if}" halign="left" valign="center" action="elim.admin.setgoal,{$g}"/>
+                    <!-- Inner -->
+                    <quad size="20 10" pos="{$x+1} 0" bgcolor="{if $is}5ba0f2{else}4a4f5e{/if}" halign="left" valign="center" action="elim.admin.setgoal,{$g}"/>
+                    <!-- Accent icon -->
+                    <quad size="4 4" pos="{$x+3} 2" bgcolor="{$color}" halign="left" valign="center" action="elim.admin.setgoal,{$g}"/>
+                    <!-- Text -->
+                    <label size="22 12" pos="{$x+11} 0" textsize="1.8" textcolor="{if $is}ffffff{else}cccccc{/if}" halign="center" valign="center" text="{$g|upper}" action="elim.admin.setgoal,{$g}"/>
+                    <!-- Selected check -->
+                    {if $is}
+                        <label size="4 4" pos="{$x+9} 3" textsize="1.8" textcolor="ffffff" halign="center" valign="center" text="✓" action="elim.admin.setgoal,{$g}"/>
+                    {/if}
+
+                    {var $x = $x + 24}
+                    {var $i = $i + 1}
+                {/foreach}
+            </frame>
+
+            <!-- Variant card -->
+            <quad size="130 28" pos="0 -20" bgcolor="2a2f42" halign="center" valign="center"/>
+            <quad size="128 26" pos="0 -20" bgcolor="323749" halign="center" valign="center"/>
+            <label size="120 6" pos="-60 -10" textsize="2.2" textcolor="4a90e2" halign="left" valign="center" text="$o$sGame Variant"/>
+            <label size="120 4" pos="-60 -16" textsize="1.4" textcolor="aaaaaa" halign="left" valign="center" text="Select the elimination mode configuration"/>
+
+            <frame pos="-45 -26" halign="left" valign="center">
+                {var $variants = ['default','variant2','variant3']}
+                {var $variantLabels = ['Standard Mode','Variant 2','Variant 3']}
+                {var $variantInfos = ['First to goal skips map','Round continues; last unsafe loses a life','First finisher starts a time window']}
+                {var $x = 0}
+                {var $i = 0}
+                {foreach $variants as $v}
+                    {var $isV = ($v == $variant)}
+                    {var $label = $variantLabels[$i]}
+                    {var $info = $variantInfos[$i]}
+
+                    <!-- Button base -->
+                    <quad size="44 12" pos="{$x} 0" bgcolor="{if $isV}27ae60{else}404654{/if}" halign="left" valign="center" action="elim.admin.setvariant,{$v}"/>
+                    <!-- Inner -->
+                    <quad size="42 10" pos="{$x+1} 0" bgcolor="{if $isV}2ecc71{else}4a4f5e{/if}" halign="left" valign="center" action="elim.admin.setvariant,{$v}"/>
+                    <!-- Indicator -->
+                    <quad size="3 8" pos="{$x+2} 0" bgcolor="{if $isV}ffffff{else}666666{/if}" halign="left" valign="center" action="elim.admin.setvariant,{$v}"/>
+                    <!-- Text -->
+                    <label size="44 12" pos="{$x+22} 0" textsize="1.8" textcolor="{if $isV}ffffff{else}cccccc{/if}" halign="center" valign="center" text="{$label}" action="elim.admin.setvariant,{$v}"/>
+                    {if $isV}
+                        <label size="44 6" pos="{$x+22} -8" textsize="1.4" textcolor="b8dcc4" halign="center" valign="center" text="{$info}"/>
+                    {/if}
+
+                    {var $x = $x + 46}
+                    {var $i = $i + 1}
+                {/foreach}
+            </frame>
+
+            <!-- Finish window card (Variant 3) -->
+            <quad size="130 22" pos="0 -50" bgcolor="2a2f42" halign="center" valign="center"/>
+            <quad size="128 20" pos="0 -50" bgcolor="323749" halign="center" valign="center"/>
+            <label size="120 6" pos="-60 -42" textsize="2.2" textcolor="4a90e2" halign="left" valign="center" text="$o$sFinish Window (s)"/>
+            <label size="120 4" pos="-60 -48" textsize="1.4" textcolor="aaaaaa" halign="left" valign="center" text="Time for others to finish after first finisher (Variant 3)"/>
+            <frame pos="-45 -56" halign="left" valign="center">
+                {var $presets = [15,30,45,60]}
+                {var $x = 0}
+                {foreach $presets as $p}
+                    {var $isW = ($p == $finish_window)}
+                    <quad size="18 10" pos="{$x} 0" bgcolor="{if $isW}4a90e2{else}404654{/if}" halign="left" valign="center" action="elim.admin.setwindow,{$p}"/>
+                    <quad size="16 8" pos="{$x+1} 0" bgcolor="{if $isW}5ba0f2{else}4a4f5e{/if}" halign="left" valign="center" action="elim.admin.setwindow,{$p}"/>
+                    <label size="18 10" pos="{$x+9} 0" textsize="1.8" textcolor="{if $isW}ffffff{else}cccccc{/if}" halign="center" valign="center" text="{$p}s" action="elim.admin.setwindow,{$p}"/>
+                    {if $isW}
+                        <label size="4 4" pos="{$x+7} 3" textsize="1.8" textcolor="ffffff" halign="center" valign="center" text="✓" action="elim.admin.setwindow,{$p}"/>
+                    {/if}
+                    {var $x = $x + 20}
+                {/foreach}
+                <label size="40 10" pos="{$x+4} 0" textsize="1.8" textcolor="ffffff" halign="left" valign="center" text="Current: {$finish_window}s"/>
+            </frame>
+
+            <!-- Author time max filter (TMX) -->
+            <quad size="130 24" pos="0 -72" bgcolor="2a2f42" halign="center" valign="center"/>
+            <quad size="128 22" pos="0 -72" bgcolor="323749" halign="center" valign="center"/>
+            <label size="120 6" pos="-60 -64" textsize="2.2" textcolor="4a90e2" halign="left" valign="center" text="$o$sAuthor Time Max"/>
+            <label size="120 4" pos="-60 -70" textsize="1.4" textcolor="aaaaaa" halign="left" valign="center" text="Filters random TMX maps by author time (hh:mm:ss)"/>
+            <frame pos="-45 -78" halign="left" valign="center">
+                {var $atmPresets = [0,30000,45000,60000,90000,120000]}
+                {var $labels = ['Off','00:30','00:45','01:00','01:30','02:00']}
+                {var $x = 0}
+                {for $i = 0; $i < count($atmPresets); $i++}
+                    {var $val = $atmPresets[$i]}
+                    {var $lab = $labels[$i]}
+                    {var $isA = ($val == $author_time_max)}
+                    <quad size="18 10" pos="{$x} 0" bgcolor="{if $isA}27ae60{else}404654{/if}" halign="left" valign="center" action="elim.admin.setauthortimemax,{$val}"/>
+                    <quad size="16 8" pos="{$x+1} 0" bgcolor="{if $isA}2ecc71{else}4a4f5e{/if}" halign="left" valign="center" action="elim.admin.setauthortimemax,{$val}"/>
+                    <label size="18 10" pos="{$x+9} 0" textsize="1.8" textcolor="{if $isA}ffffff{else}cccccc{/if}" halign="center" valign="center" text="{$lab}" action="elim.admin.setauthortimemax,{$val}"/>
+                    {if $isA}
+                        <label size="4 4" pos="{$x+7} 3" textsize="1.8" textcolor="ffffff" halign="center" valign="center" text="✓" action="elim.admin.setauthortimemax,{$val}"/>
+                    {/if}
+                    {var $x = $x + 20}
+                {/for}
+                {var $atm = $author_time_max}
+                {var $h = floor(($atm / 1000) / 3600)}
+                {var $m = floor((($atm / 1000) % 3600) / 60)}
+                {var $s = floor(($atm / 1000) % 60)}
+                {var $hh = ($h < 10 ? '0' . $h : (string)$h)}
+                {var $mm = ($m < 10 ? '0' . $m : (string)$m)}
+                {var $ss = ($s < 10 ? '0' . $s : (string)$s)}
+                <label size="60 10" pos="{$x+4} 0" textsize="1.8" textcolor="ffffff" halign="left" valign="center" text="Current: {if $author_time_max > 0}{$hh}:{$mm}:{$ss}{else}Off{/if}"/>
+            </frame>
+
+            <!-- Tag filter card (TMX) -->
+            <quad size="130 36" pos="0 -98" bgcolor="2a2f42" halign="center" valign="center"/>
+            <quad size="128 34" pos="0 -98" bgcolor="323749" halign="center" valign="center"/>
+            <label size="120 6" pos="-60 -88" textsize="2.2" textcolor="4a90e2" halign="left" valign="center" text="$o$sMap Tags (TMX)"/>
+            <label size="120 4" pos="-60 -94" textsize="1.4" textcolor="aaaaaa" halign="left" valign="center" text="Filters random TMX map fetch"/>
+
+            <!-- Scroll controls and clear -->
+            <frame pos="50 -94" halign="left" valign="center">
+                <quad size="8 8" pos="0 0" bgcolor="404654" halign="left" valign="center" action="elim.admin.tagscroll,up"/>
+                <label size="8 8" pos="4 0" textsize="1.6" textcolor="cccccc" halign="center" valign="center" text="▲" action="elim.admin.tagscroll,up"/>
+                <quad size="8 8" pos="10 0" bgcolor="404654" halign="left" valign="center" action="elim.admin.tagscroll,down"/>
+                <label size="8 8" pos="14 0" textsize="1.6" textcolor="cccccc" halign="center" valign="center" text="▼" action="elim.admin.tagscroll,down"/>
+                <quad size="16 8" pos="22 0" bgcolor="e67e22" halign="left" valign="center" action="elim.admin.tagclear"/>
+                <label size="16 8" pos="30 0" textsize="1.6" textcolor="ffffff" halign="center" valign="center" text="Clear" action="elim.admin.tagclear"/>
+            </frame>
+
+            <!-- Tag chips viewport (3 rows x 6 cols) -->
+            {var $perRow = 6}
+            {var $rows = 3}
+            {var $start = $tags_offset * $perRow}
+            {var $end = $start + ($perRow * $rows)}
+            {var $x0 = -58}
+            {var $y0 = -104}
+            {var $chipW = 20}
+            {var $chipH = 8}
+            {var $padX = 2}
+            {var $padY = 2}
+            {foreach $tmx_tags as $idx => $t}
+                {continueIf ($idx < $start) || ($idx >= $end)}
+                {var $local = $idx - $start}
+                {var $row = floor($local / $perRow)}
+                {var $col = $local % $perRow}
+                {var $x = $x0 + ($col * ($chipW + $padX))}
+                {var $y = $y0 - ($row * ($chipH + $padY))}
+                {var $isSel = in_array($t['ID'], $selected_tags)}
+                {var $sw = ($t['Color'] != '' ? $t['Color'] : '666666')}
+                <quad size="{$chipW} {$chipH}" pos="{$x} {$y}" bgcolor="{if $isSel}4a90e2{else}404654{/if}" halign="left" valign="center" action="elim.admin.tagtoggle,{$t['ID']}"/>
+                <quad size="{$chipW-2} {$chipH-2}" pos="{$x+1} {$y}" bgcolor="{if $isSel}5ba0f2{else}4a4f5e{/if}" halign="left" valign="center" action="elim.admin.tagtoggle,{$t['ID']}"/>
+                <quad size="3 3" pos="{$x+2} {$y+1}" bgcolor="{$sw}" halign="left" valign="center" action="elim.admin.tagtoggle,{$t['ID']}"/>
+                <label size="{$chipW-4} {$chipH}" pos="{$x+11} {$y}" textsize="1.2" textcolor="{if $isSel}ffffff{else}cccccc{/if}" halign="center" valign="center" text="{$t['Name']}" action="elim.admin.tagtoggle,{$t['ID']}"/>
+                {if $isSel}
+                    <label size="4 4" pos="{$x+8} {$y+2}" textsize="1.6" textcolor="ffffff" halign="center" valign="center" text="✓" action="elim.admin.tagtoggle,{$t['ID']}"/>
+                {/if}
+            {/foreach}
+        </frame>
+
+        <!-- Footer -->
+        <quad size="142 12" pos="0 -44" bgcolor="1e2332" halign="center" valign="center"/>
+        <quad size="142 1" pos="0 -38" bgcolor="4a90e2" halign="center" valign="center"/>
+        <label size="4 8" pos="-65 -44" textsize="2" textcolor="4a90e2" halign="center" valign="center" text="ℹ"/>
+        <label size="120 8" pos="-58 -44" textsize="1.6" textcolor="b8bcc8" halign="left" valign="center" text="Changes apply immediately and are saved automatically"/>
+    </frame>
+</manialink>

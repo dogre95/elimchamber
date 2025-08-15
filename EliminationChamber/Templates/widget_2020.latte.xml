@@ -1,0 +1,33 @@
+<manialink id="EliminationChamber.widget_2020" version="3">
+	<frame id="ec_widget" pos="160 85" z-index="50">
+		<!-- Shadow -->
+		<quad size="72 64" pos="-1 -1" bgcolor="0006" halign="right" valign="top"/>
+		<quad size="72 64" pos="0 0" bgcolor="0008" halign="right" valign="top"/>
+		<label size="68 4" pos="-2 -4" textsize="2" textcolor="fff" halign="right" valign="top" text="$oElimination Chamber$z"/>
+		<!-- Info lines -->
+		<label size="68 3" pos="-2 -8" textsize="1.5" textcolor="ccc" halign="right" valign="top" text="Goal: {$goalLabel}{if $targetText} ({$targetText}){/if}"/>
+		<label size="68 3" pos="-2 -11" textsize="1.5" textcolor="ccc" halign="right" valign="top" text="Mode: {$variantLabel}"/>
+		<!-- Divider -->
+		<quad size="68 0.2" pos="-2 -13.4" bgcolor="fff4" halign="right" valign="top"/>
+		<!-- Headers: align Player with name column and Lives with lives column -->
+		<label size="56 3" pos="-12 -15" textsize="1.5" textcolor="ccc" halign="right" valign="top" text="Player"/>
+		<label size="12 3" pos="0 -15" textsize="1.5" textcolor="ddd" halign="right" valign="top" text="Lives"/>
+		<frame id="ec_list" pos="-2 -19" halign="right" valign="top">
+			{var $y = 0}
+			{var $i = 0}
+			{foreach $players as $pl}
+				{if ($i % 2) == 0}
+					<!-- Alternating row background -->
+					<quad size="70 3" pos="0 {$y}" halign="right" valign="top" bgcolor="fff1"/>
+				{/if}
+				<!-- Name column offset left by lives width (12) so it doesn't overlap -->
+				<label size="56 3" pos="-12 {$y}" halign="right" valign="top" textsize="1.5" textcolor="fff" text="{$pl->name}"/>
+				<!-- Lives pill background and value -->
+				<quad size="10 2.6" pos="-1 {$y - 0.2}" halign="right" valign="top" bgcolor="000c"/>
+				<label size="12 3" pos="0 {$y}" halign="right" valign="top" textsize="1.5" textcolor="fd0" text="{$pl->lives}"/>
+				{var $y = $y - 3.2}
+				{var $i = $i + 1}
+			{/foreach}
+		</frame>
+	</frame>
+</manialink>

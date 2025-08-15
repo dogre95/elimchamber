@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<manialink name="EvoSC:EliminationChamber.update-countdown" id="EliminationChamber.update-countdown" version="3">
+    <script>
+        <!--
+        main() {
+            declare Integer EC_FinishWindow_Remaining for This;
+            EC_FinishWindow_Remaining = {$seconds};
+        }
+        -->
+    </script>
+</manialink>
